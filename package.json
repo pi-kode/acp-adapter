@@ -1,0 +1,51 @@
+{
+  "name": "@pi-kode/acp-adapter",
+  "version": "0.1.0",
+  "description": "Extensible Agent Client Protocol (ACP) provider adapter extension for Pi (Antigravity, Qwen Code, and custom ACP agents)",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pi-kode/acp-adapter.git"
+  },
+  "homepage": "https://github.com/pi-kode/acp-adapter#readme",
+  "bugs": {
+    "url": "https://github.com/pi-kode/acp-adapter/issues"
+  },
+  "keywords": [
+    "pi-package",
+    "acp",
+    "agent-client-protocol",
+    "antigravity",
+    "qwen"
+  ],
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "pi": {
+    "extensions": [
+      "./src/index.ts"
+    ]
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm test && npm run typecheck"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-ai": "1.5.2",
+    "@earendil-works/pi-coding-agent": "1.5.2",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0"
+  }
+}
